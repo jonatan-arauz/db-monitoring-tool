@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Paleta: papel milimetrado de un registrador gráfico. CPU en tinta verde,
+   RAM en tinta dorada y el rojo reservado para lo crítico. */
+:root {
+  --paper: #edf1ec;
+  --grid: #dbe4dc;
+  --grid-major: #cbd8cd;
+  --sheet: #fafcf9;
+  --ink: #15231d;
+  --ink-2: #4f6058;
+  --line: #c3d0c6;
+  --cpu: #0e6b52;
+  --ram: #9a6a08;
+  --warn: #b45309;
+  --alert: #b42318;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0e1512;
+  --grid: #16211c;
+  --grid-major: #1d2a24;
+  --sheet: #131c18;
+  --ink: #e2eae5;
+  --ink-2: #93a59b;
+  --line: #2a3a32;
+  --cpu: #3cc395;
+  --ram: #e2b54b;
+  --warn: #f0a04b;
+  --alert: #f2675a;
+  --on-accent: #0e1512;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, monospace;
+  --color-paper: var(--paper);
+  --color-grid: var(--grid);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-cpu: var(--cpu);
+  --color-ram: var(--ram);
+  --color-warn: var(--warn);
+  --color-alert: var(--alert);
+  --color-on-accent: var(--on-accent);
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Cuadrícula de 8 px con líneas mayores cada 40 px */
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cpu);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

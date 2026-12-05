@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Monitoreo de SQL Server y Oracle: CPU, memoria, espacio, consultas costosas, respaldos y objetos inválidos." />
+    <title>DB Monitor</title>
+    <script>
+      // Aplica el tema guardado antes de que cargue React, para evitar un parpadeo
+      (function () {
+        var t = localStorage.getItem("theme") || "system";
+        var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
