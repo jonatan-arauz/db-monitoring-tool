@@ -1,0 +1,33 @@
+{
+  "name": "db-monitor-api",
+  "version": "2.0.0",
+  "description": "API REST del monitor de bases de datos (SQL Server y Oracle)",
+  "main": "index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@10.18.1",
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/mssql": "^9.1.8",
+    "@types/node": "^24.9.1",
+    "@types/oracledb": "^6.10.0",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mssql": "^12.0.0",
+    "oracledb": "^6.10.0"
+  }
+}
